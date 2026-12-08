@@ -1,0 +1,52 @@
+.editor{
+  width:8.5in; max-width:100%;
+  background:var(--paper);
+  padding:32px 40px 30px;
+  box-shadow:0 1px 0 rgba(30,42,68,.05), 0 14px 44px rgba(30,42,68,.08);
+}
+.editor-title{ margin:0; font-size:19px; font-weight:600; letter-spacing:-.01em; }
+.editor-sub{ margin:6px 0 8px; font-size:12.5px; color:var(--graphite); }
+
+.editor-group{
+  border-top:1px solid var(--rule);
+  margin:20px 0 0;
+  padding:14px 0 4px;
+}
+
+.items-editor{ width:100%; border-collapse:collapse; }
+.items-editor th{
+  text-align:left; font-size:10.5px; font-weight:600; color:var(--graphite);
+  padding:0 8px 8px 0; border-bottom:1px solid var(--ink);
+}
+.items-editor th.right{ text-align:right; }
+.items-editor td{
+  padding:6px 8px 6px 0; border-bottom:1px solid var(--rule); vertical-align:middle;
+}
+.items-editor td.right{ text-align:right; white-space:nowrap; }
+.items-editor input{
+  width:100%; border:0; border-bottom:1px solid transparent; background:transparent;
+  font-family:var(--sans); font-size:12.5px; color:var(--ink); padding:4px 0;
+}
+.items-editor input:focus{ outline:none; border-bottom-color:var(--magenta); }
+.items-editor input.num{ font-family:var(--mono); text-align:right; width:92px; }
+
+.btn-remove{ background:none; border:0; color:var(--graphite); font-size:16px; cursor:pointer; padding:0 4px; }
+.btn-remove:disabled{ opacity:.3; cursor:default; }
+.btn-add{
+  margin-top:10px; background:none; border:0; color:var(--magenta);
+  font-family:var(--sans); font-size:12.5px; font-weight:500; cursor:pointer; padding:4px 0;
+}
+.editor-total{
+  display:flex; justify-content:flex-end; gap:24px;
+  border-top:2px solid var(--ink); margin-top:12px; padding-top:10px;
+  font-size:14px; font-weight:600;
+}
+.editor-total span:last-child{ font-family:var(--mono); }
+
+.notes-input{
+  width:100%; border:1px solid var(--rule); border-radius:4px; background:#fff;
+  padding:10px; font-family:var(--sans); font-size:12.5px; color:var(--ink); resize:vertical;
+}
+.notes-input:focus{ outline:none; border-color:var(--magenta); }
+
+.editor-actions{ display:flex; align-items:center; gap:14px; margin-top:22px; }
