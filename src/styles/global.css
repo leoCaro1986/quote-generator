@@ -78,6 +78,16 @@ body{
   background:none; border:0; color:inherit; font-size:16px; cursor:pointer; line-height:1;
 }
 
+.banner-ok{
+  width:8.5in; max-width:100%;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#fff; border:1px solid var(--rule); color:var(--ink);
+  padding:10px 14px; border-radius:4px; font-size:12.5px;
+}
+.banner-ok button{
+  background:none; border:0; color:inherit; font-size:16px; cursor:pointer; line-height:1;
+}
+
 /* Barra de documentos */
 .doc-toolbar{
   width:8.5in; max-width:100%;

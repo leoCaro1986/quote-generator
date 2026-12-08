@@ -174,3 +174,8 @@ export async function deleteClient(id: number): Promise<void> {
 export async function ensureClient(input: ClientInput): Promise<void> {
   return invoke<void>("ensure_client", { input });
 }
+
+/** Renders the given HTML to a PDF in the Documents folder; returns its path. */
+export async function savePdf(html: string, name: string): Promise<string> {
+  return invoke<string>("save_pdf", { html, name });
+}

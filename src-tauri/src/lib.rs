@@ -41,6 +41,7 @@ pub fn run() {
             commands::update_client,
             commands::delete_client,
             commands::ensure_client,
+            commands::save_pdf,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

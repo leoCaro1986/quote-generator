@@ -12,10 +12,12 @@ import {
   getBusiness,
   getDocument,
   listDocuments,
+  savePdf,
   type Business,
   type Document,
   type DocumentSummary,
 } from "./lib/api";
+import { buildDocumentHtml } from "./lib/pdf";
 import { todayISO } from "./lib/documents";
 
 type Tipo = "cuenta" | "cotizacion";
@@ -39,6 +41,7 @@ export default function App() {
   const [current, setCurrent] = useState<Document | null>(null);
   const [editing, setEditing] = useState<Document | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     void bootstrap();
@@ -178,6 +181,20 @@ export default function App() {
     }
   }
 
+  async function handleSavePdf() {
+    if (!current) return;
+    try {
+      const html = buildDocumentHtml();
+      const name = `${current.tipo === "cotizacion" ? "Cotizacion" : "Cuenta"}-${current.numero}`;
+      const path = await savePdf(html, name);
+      setError("");
+      setNotice(`PDF guardado en: ${path}`);
+    } catch (err) {
+      setNotice("");
+      setError(errorText(err));
+    }
+  }
+
   function cancelEdit() {
     setView(current ? "documento" : "lista");
   }
@@ -237,7 +254,7 @@ export default function App() {
           </nav>
 
           {view === "documento" && current && (
-            <button type="button" className="btn-print" onClick={() => window.print()}>
+            <button type="button" className="btn-print" onClick={() => void handleSavePdf()}>
               Guardar PDF
             </button>
           )}
@@ -249,6 +266,15 @@ export default function App() {
           <div className="banner-error">
             <span>{error}</span>
             <button type="button" onClick={() => setError("")} title="Cerrar">
+              ×
+            </button>
+          </div>
+        )}
+
+        {notice && (
+          <div className="banner-ok">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice("")} title="Cerrar">
               ×
             </button>
           </div>
