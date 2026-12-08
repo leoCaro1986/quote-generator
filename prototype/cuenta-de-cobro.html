@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuenta de cobro 19 — LC Gráficas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A44;      /* Tinta marino */
+    --paper:#FAF9F5;    /* Papel */
+    --graphite:#5A6270; /* Grafito */
+    --rule:#DDD9CF;     /* Regla */
+    --magenta:#E5007D;  /* Acento de proceso */
+    --cyan:#009FE3;
+    --yellow:#FFE500;
+    --key:#1A1A1A;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{
+    background:#E9E7E2;               /* escritorio, solo pantalla */
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- La hoja ---------- */
+  .sheet{
+    width:8.5in;
+    min-height:11in;
+    margin:28px auto;
+    padding:0.7in 0.8in 0.55in;
+    background:var(--paper);
+    box-shadow:0 1px 0 rgba(30,42,68,.05), 0 14px 44px rgba(30,42,68,.10);
+    display:flex;
+    flex-direction:column;
+  }
+
+  .masthead{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  .brand{ display:flex; gap:14px; align-items:flex-start; }
+  .logo{ height:58px; width:auto; display:block; }
+  .logo.hide{ display:none; }
+  .logo-fallback{
+    display:none; width:58px; height:58px; flex:none;
+    border:1.5px solid var(--ink); border-radius:8px;
+    align-items:center; justify-content:center;
+    font-weight:700; font-size:20px; letter-spacing:.02em; color:var(--ink);
+  }
+  .no-logo .logo-fallback{ display:flex; }
+
+  .brand-meta p{ margin:0; font-size:11px; line-height:1.5; color:var(--ink); }
+  .brand-meta .brand-name{ font-size:12.5px; font-weight:600; margin-bottom:2px; }
+
+  .doc-id{ text-align:right; flex:none; }
+  .doc-type{ margin:0; font-size:18px; font-weight:600; letter-spacing:-.01em; }
+  .doc-num{ margin:6px 0 0; font-family:var(--mono); font-size:13px; font-weight:500; }
+  .doc-date{ margin:4px 0 0; font-family:var(--mono); font-size:11px; color:var(--graphite); }
+
+  .rule{ border:0; border-top:1px solid var(--rule); margin:22px 0 0; }
+
+  /* ---------- Datos del cliente ---------- */
+  .block-label{
+    margin:0 0 10px;
+    font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--ink);
+  }
+  .client{ margin-top:20px; }
+  .client-grid{
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 28px;
+  }
+  .client-grid .full{ grid-column:1 / -1; }
+  .field{ display:flex; gap:10px; font-size:11.5px; line-height:1.45; margin:0; }
+  .field dt{ margin:0; min-width:66px; color:var(--graphite); flex:none; }
+  .field dd{ margin:0; color:var(--ink); }
+  .mono{ font-family:var(--mono); font-size:11px; letter-spacing:.01em; }
+
+  /* ---------- Tabla de ítems ---------- */
+  .items{ margin-top:26px; }
+  table{ width:100%; border-collapse:collapse; }
+  thead th{
+    text-align:left;
+    font-size:10.5px; font-weight:600; color:var(--graphite);
+    padding:0 0 8px;
+    border-bottom:1px solid var(--ink);
+  }
+  thead th.c-qty, thead th.c-unit, thead th.c-total{ text-align:right; }
+  tbody td{
+    padding:10px 0;
+    font-size:11.5px; line-height:1.45; vertical-align:top;
+    border-bottom:1px solid var(--rule);
+  }
+  .c-desc{ padding-right:24px; }
+  .c-qty{ width:52px;  text-align:right; white-space:nowrap; }
+  .c-unit{ width:104px; text-align:right; white-space:nowrap; }
+  .c-total{ width:112px; text-align:right; white-space:nowrap; }
+
+  .totals{
+    display:flex; justify-content:flex-end; align-items:baseline; gap:24px;
+    border-top:2px solid var(--ink); padding-top:10px; margin-top:0;
+  }
+  .totals-label{ font-size:12px; font-weight:600; }
+  .totals-value{ font-family:var(--mono); font-weight:500; font-size:15px; }
+
+  /* ---------- Pago ---------- */
+  .pay{
+    margin-top:30px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:28px;
+    border-top:1px solid var(--rule); padding-top:18px;
+  }
+  .pay-info{ max-width:4.9in; }
+  .pay-cols{ display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; }
+  .pay-note{ margin:12px 0 0; font-size:11px; line-height:1.5; color:var(--graphite); }
+  .muted{ color:var(--graphite); }
+  .qr{ text-align:center; flex:none; }
+  .qr-box{
+    width:88px; height:88px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px dashed var(--graphite); border-radius:4px;
+    font-family:var(--mono); font-size:10px; color:var(--graphite);
+    line-height:1.3;
+  }
+  .qr-cap{ margin:6px 0 0; font-size:9.5px; color:var(--graphite); }
+
+  /* ---------- Pie / colofón ---------- */
+  .colophon{
+    margin-top:auto;
+    padding-top:16px;
+    border-top:1px solid var(--rule);
+    display:flex; align-items:center; gap:12px;
+  }
+  .cmyk-bar{ display:flex; gap:3px; flex:none; }
+  .cmyk-bar span{ width:11px; height:11px; display:block; }
+  .reg-mark{ flex:none; display:flex; }
+  .colophon-text{ margin:0; font-size:9.5px; color:var(--graphite); flex:1; }
+  .colophon-page{ margin:0; font-size:9.5px; color:var(--graphite); }
+
+  /* ---------- Impresión / PDF ---------- */
+  @page{ size:letter; margin:0; }
+  @media print{
+    body{ background:#fff; }
+    .sheet{
+      width:100%; margin:0; min-height:11in;
+      padding:0.7in 0.8in 0.5in;
+      box-shadow:none;
+    }
+    .logo, .cmyk-bar span{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="sheet">
+
+    <!-- Membrete -->
+    <header class="masthead">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="LC Gráficas"
+             onerror="this.classList.add('hide');this.parentElement.classList.add('no-logo')">
+        <span class="logo-fallback" aria-hidden="true">LC</span>
+        <div class="brand-meta">
+          <p class="brand-name">LC Gráficas</p>
+          <p>diag. 67 # 31-150 int. 2317<br>Bello Ant.</p>
+          <p>Tel: 300 811 3422</p>
+          <p>NIT: 1020394703-3</p>
+        </div>
+      </div>
+      <div class="doc-id">
+        <p class="doc-type">Cuenta de cobro</p>
+        <p class="doc-num">N.º 19</p>
+        <p class="doc-date">Fecha: 2025-03-17</p>
+      </div>
+    </header>
+    <hr class="rule">
+
+    <!-- Cliente -->
+    <section class="client">
+      <h2 class="block-label">Datos del cliente</h2>
+      <dl class="client-grid">
+        <div class="field full"><dt>Nombre</dt><dd>UNIDAD RESIDENCIAL CERRO CLARO P.H.</dd></div>
+        <div class="field"><dt>NIT/CC</dt><dd class="mono">901.482.738</dd></div>
+        <div class="field"><dt>Teléfono</dt><dd class="mono">324 477 6507</dd></div>
+        <div class="field full"><dt>Dirección</dt><dd>Diagonal 67 #31-150, Bello</dd></div>
+      </dl>
+    </section>
+
+    <!-- Ítems -->
+    <section class="items">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-desc">Descripción</th>
+            <th class="c-qty">Cant.</th>
+            <th class="c-unit">Valor unit.</th>
+            <th class="c-total">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-desc">Señalización de zonas comunes</td>
+            <td class="c-qty mono">7</td>
+            <td class="c-unit mono">$ 260.000</td>
+            <td class="c-total mono">$ 1.820.000</td>
+          </tr>
+          <tr>
+            <td class="c-desc">Numeración acrílica para apartamentos</td>
+            <td class="c-qty mono">4</td>
+            <td class="c-unit mono">$ 70.000</td>
+            <td class="c-total mono">$ 280.000</td>
+          </tr>
+          <tr>
+            <td class="c-desc">Plantillas para numeración</td>
+            <td class="c-qty mono">4</td>
+            <td class="c-unit mono">$ 25.000</td>
+            <td class="c-total mono">$ 100.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="totals">
+        <span class="totals-label">Total</span>
+        <span class="totals-value">$ 2.200.000</span>
+      </div>
+    </section>
+
+    <!-- Pago -->
+    <section class="pay">
+      <div class="pay-info">
+        <h2 class="block-label">Pago</h2>
+        <div class="pay-cols">
+          <div class="field"><dt>Bancolombia</dt><dd>Ahorros · 000-000000-00<br><span class="muted">Titular: LC Gráficas</span></dd></div>
+          <div class="field"><dt>Nequi</dt><dd class="mono">300 811 3422</dd></div>
+        </div>
+        <p class="pay-note">Envíe el comprobante de pago por WhatsApp al 300 811 3422. Gracias por su pago.</p>
+      </div>
+      <div class="qr">
+        <div class="qr-box">QR<br>Bre-B</div>
+        <p class="qr-cap mono">Escanea para pagar</p>
+      </div>
+    </section>
+
+    <!-- Pie -->
+    <footer class="colophon">
+      <div class="cmyk-bar" aria-hidden="true">
+        <span style="background:var(--cyan)"></span>
+        <span style="background:var(--magenta)"></span>
+        <span style="background:var(--yellow)"></span>
+        <span style="background:var(--key)"></span>
+      </div>
+      <span class="reg-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#1E2A44" stroke-width="1">
+          <circle cx="10" cy="10" r="6"/>
+          <line x1="10" y1="0" x2="10" y2="4"/>
+          <line x1="10" y1="16" x2="10" y2="20"/>
+          <line x1="0" y1="10" x2="4" y2="10"/>
+          <line x1="16" y1="10" x2="20" y2="10"/>
+        </svg>
+      </span>
+      <p class="colophon-text mono">LC Gráficas · NIT 1020394703-3 · Cuenta de cobro 19</p>
+      <p class="colophon-page mono">1 / 1</p>
+    </footer>
+
+  </main>
+</body>
+</html>
