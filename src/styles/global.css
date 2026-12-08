@@ -1,0 +1,117 @@
+:root{
+  --ink:#1E2A44;      /* Tinta marino */
+  --paper:#FAF9F5;    /* Papel */
+  --graphite:#5A6270; /* Grafito */
+  --rule:#DDD9CF;     /* Regla */
+  --magenta:#E5007D;  /* Acento de proceso */
+  --cyan:#009FE3;
+  --yellow:#FFE500;
+  --key:#1A1A1A;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*{ box-sizing:border-box; }
+html, body, #root{ height:100%; }
+
+body{
+  margin:0;
+  background:#E7E5E0;               /* escritorio */
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- Marco de la app ---------- */
+.app{ min-height:100%; display:flex; flex-direction:column; }
+
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  padding:11px 22px;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-brand{ display:flex; align-items:center; gap:10px; }
+.topbar-mark{ font-size:14px; font-weight:600; letter-spacing:.01em; }
+
+.topbar-nav{ display:flex; gap:22px; font-size:13px; }
+.topbar-nav a{
+  color:var(--graphite); text-decoration:none;
+  padding:5px 0; border-bottom:2px solid transparent;
+}
+.topbar-nav a:hover{ color:var(--ink); }
+.topbar-nav a.active{ color:var(--ink); border-bottom-color:var(--magenta); }
+
+.topbar-right{ display:flex; align-items:center; gap:22px; }
+
+.btn-print{
+  background:var(--ink); color:var(--paper); border:0; border-radius:4px;
+  padding:8px 14px; font-family:var(--sans); font-weight:600; font-size:12.5px;
+  cursor:pointer;
+}
+.btn-print:hover{ background:#16203a; }
+
+.btn-ghost{
+  background:transparent; border:1px solid var(--ink); color:var(--ink);
+  border-radius:4px; padding:7px 12px;
+  font-family:var(--sans); font-weight:500; font-size:12px; cursor:pointer;
+}
+.btn-ghost:hover{ background:rgba(30,42,68,.05); }
+
+.workarea{
+  padding:30px 16px 60px;
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+}
+
+/* Aviso de error */
+.banner-error{
+  width:8.5in; max-width:100%;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#fff; border:1px solid var(--magenta); color:var(--magenta);
+  padding:10px 14px; border-radius:4px; font-size:12.5px;
+}
+.banner-error button{
+  background:none; border:0; color:inherit; font-size:16px; cursor:pointer; line-height:1;
+}
+
+/* Barra de documentos */
+.doc-toolbar{
+  width:8.5in; max-width:100%;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.doc-toolbar-actions{ display:flex; gap:10px; }
+
+/* Estado vacío */
+.empty{
+  width:8.5in; max-width:100%;
+  background:var(--paper); padding:60px 40px; text-align:center;
+  box-shadow:0 1px 0 rgba(30,42,68,.05), 0 14px 44px rgba(30,42,68,.08);
+}
+.empty h2{ margin:0 0 8px; font-size:18px; font-weight:600; }
+.empty p{ margin:0 0 20px; font-size:13px; color:var(--graphite); }
+
+/* Observaciones en la hoja */
+.notes{ margin-top:22px; }
+.notes-text{ margin:0; font-size:11.5px; line-height:1.5; color:var(--ink); white-space:pre-wrap; }
+
+/* Cotización: imagen del producto y condiciones */
+.product-image{
+  max-width:100%; max-height:3in; display:block;
+  margin:18px 0 0; border:1px solid var(--rule); border-radius:4px;
+}
+.conditions{ margin-top:22px; }
+.conditions-list{ margin:0; padding:0; list-style:none; display:grid; gap:6px; }
+.conditions-list li{ display:flex; gap:10px; font-size:11.5px; line-height:1.45; }
+.conditions-list .k{ color:var(--graphite); min-width:118px; flex:none; }
+.conditions-list .v{ color:var(--ink); }
+
+@media print{
+  body{ background:#fff; }
+  .topbar{ display:none; }
+  .banner-error{ display:none; }
+  .workarea{ padding:0; gap:0; }
+  .doc-toolbar{ display:none; }
+  .pay-panel{ display:none; }
+}
