@@ -1,0 +1,32 @@
+.clients-view{
+  width:8.5in; max-width:100%;
+  background:var(--paper);
+  padding:30px 34px 28px;
+  box-shadow:0 1px 0 rgba(30,42,68,.05), 0 14px 44px rgba(30,42,68,.08);
+}
+
+.client-form{
+  margin:18px 0 20px;
+  border-top:1px solid var(--rule);
+  padding-top:16px;
+}
+.client-form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 24px;
+}
+.client-form-actions{
+  display:flex; align-items:center; gap:14px; margin-top:16px;
+}
+
+.clients-empty{ color:var(--graphite); font-size:13px; }
+
+.clients-view .list-table tbody tr{ cursor:default; }
+.clients-view .list-table tbody tr:hover{ background:transparent; }
+
+.row-actions{ display:flex; gap:14px; white-space:nowrap; }
+.btn-link{
+  background:none; border:0; color:var(--graphite);
+  font-family:var(--sans); font-size:12px; cursor:pointer; text-decoration:underline; padding:0;
+}
+.btn-link.danger{ color:var(--magenta); }
