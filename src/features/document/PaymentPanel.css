@@ -1,0 +1,26 @@
+.pay-panel{
+  width:8.5in; max-width:100%;
+  background:var(--paper);
+  padding:16px 24px 18px;
+  box-shadow:0 1px 0 rgba(30,42,68,.05), 0 14px 44px rgba(30,42,68,.08);
+  display:flex; flex-direction:column; gap:14px;
+}
+
+.pay-summary{ display:flex; gap:32px; flex-wrap:wrap; }
+.pay-summary > div{ display:flex; flex-direction:column; gap:2px; }
+.pay-k{ font-size:10.5px; color:var(--graphite); }
+.pay-v{ font-size:14px; font-weight:600; }
+
+.pay-form{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.pay-form input{
+  border:1px solid var(--rule); border-radius:4px; padding:8px 10px;
+  font-family:var(--sans); font-size:12.5px; color:var(--ink); background:#fff;
+}
+.pay-form input.mono{ font-family:var(--mono); }
+.pay-form input:focus{ outline:none; border-color:var(--magenta); }
+.pay-monto{ width:150px; font-family:var(--mono); }
+.pay-nota{ flex:1; min-width:160px; }
+
+@media print{
+  .pay-panel{ display:none; }
+}
