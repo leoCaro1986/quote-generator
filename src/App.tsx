@@ -124,6 +124,33 @@ export default function App() {
     }
   }
 
+  async function handleDuplicate() {
+    if (!current) return;
+    try {
+      const doc = await createDocument({
+        tipo: current.tipo,
+        fecha: todayISO(),
+        clienteNombre: current.clienteNombre,
+        clienteNit: current.clienteNit,
+        clienteTelefono: current.clienteTelefono,
+        clienteDireccion: current.clienteDireccion,
+        notas: current.notas,
+        estado: "pendiente",
+        vigenciaDias: current.vigenciaDias,
+        formaPago: current.formaPago,
+        tiempoEntrega: current.tiempoEntrega,
+        imagen: current.imagen,
+        items: current.items,
+      });
+      setCurrent(doc);
+      setListTipo(doc.tipo as Tipo);
+      setView("documento");
+      await refreshList(doc.tipo as Tipo);
+    } catch (err) {
+      setError(errorText(err));
+    }
+  }
+
   async function convertToCuenta() {
     if (!current || current.tipo !== "cotizacion") return;
     try {
@@ -254,6 +281,9 @@ export default function App() {
                   onClick={() => void handleDelete()}
                 >
                   Eliminar
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => void handleDuplicate()}>
+                  Duplicar
                 </button>
                 <button type="button" className="btn-ghost" onClick={startEdit}>
                   Editar
