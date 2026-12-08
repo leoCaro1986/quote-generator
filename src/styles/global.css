@@ -59,6 +59,8 @@ body{
   font-family:var(--sans); font-weight:500; font-size:12px; cursor:pointer;
 }
 .btn-ghost:hover{ background:rgba(30,42,68,.05); }
+.btn-ghost.danger{ color:var(--magenta); border-color:var(--magenta); }
+.btn-ghost.danger:hover{ background:rgba(229,0,125,.06); }
 
 .workarea{
   padding:30px 16px 60px;

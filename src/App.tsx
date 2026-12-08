@@ -8,6 +8,7 @@ import ClientesView from "./features/client/ClientesView";
 import {
   DEFAULT_BUSINESS,
   createDocument,
+  deleteDocument,
   getBusiness,
   getDocument,
   listDocuments,
@@ -103,6 +104,24 @@ export default function App() {
   async function handlePaid(doc: Document) {
     setCurrent(doc);
     await refreshList("cuenta");
+  }
+
+  async function handleDelete() {
+    if (!current) return;
+    const label = current.tipo === "cotizacion" ? "la cotización" : "la cuenta de cobro";
+    if (!window.confirm(`¿Eliminar ${label} N.º ${current.numero}? No se puede deshacer.`)) {
+      return;
+    }
+    const tipo = current.tipo as Tipo;
+    try {
+      await deleteDocument(current.id);
+      setCurrent(null);
+      setListTipo(tipo);
+      setView("lista");
+      await refreshList(tipo);
+    } catch (err) {
+      setError(errorText(err));
+    }
   }
 
   async function convertToCuenta() {
@@ -229,6 +248,13 @@ export default function App() {
                     Convertir a cuenta de cobro
                   </button>
                 )}
+                <button
+                  type="button"
+                  className="btn-ghost danger"
+                  onClick={() => void handleDelete()}
+                >
+                  Eliminar
+                </button>
                 <button type="button" className="btn-ghost" onClick={startEdit}>
                   Editar
                 </button>
