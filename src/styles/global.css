@@ -109,7 +109,10 @@ body{
 .notes-text{ margin:0; font-size:11.5px; line-height:1.5; color:var(--ink); white-space:pre-wrap; }
 
 /* QR de pago (Bre-B) */
-.qr-img{ width:104px; height:104px; object-fit:contain; display:block; background:#fff; }
+.qr-img{
+  width:1.6in; height:1.6in; object-fit:contain; display:block;
+  background:#fff; padding:8px; /* zona de silencio blanca */
+}
 .group-hint{ margin:8px 0 0; font-size:11px; color:var(--graphite); }
 
 /* Cotización: imagen del producto y condiciones */

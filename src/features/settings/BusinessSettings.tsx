@@ -197,7 +197,8 @@ export default function BusinessSettings({ business, onSaved }: Props) {
           </div>
         </div>
         <p className="group-hint">
-          Subí el QR que genera tu banco o Nequi (Bre-B). Aparece en la cuenta de cobro.
+          Subí el QR que genera tu banco o Nequi (Bre-B). Usá una imagen nítida y, para
+          imprimir, calidad alta (no borrador) y al menos 3 cm para que escanee.
         </p>
       </section>
 
