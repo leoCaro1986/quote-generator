@@ -22,7 +22,7 @@ App de escritorio **local-first** para administrar clientes y emitir **cotizacio
 - **Cartera**: pagos/abonos, saldo y estado calculado (**pendiente / parcial / pagada**).
 - **Búsqueda y filtros** por número, cliente y estado.
 - **Duplicar** documentos (para trabajos repetidos) y **eliminar**.
-- **Datos de empresa + logo** configurables por instalación.
+- **Datos de empresa + logo + QR de pago (Bre-B)** configurables por instalación.
 - **PDF de alta fidelidad** guardado directo en la carpeta *Documentos*.
 
 ## Stack tecnológico
