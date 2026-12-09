@@ -9,6 +9,7 @@ export type Business = {
   cuenta: string;
   nequi: string;
   logo: string;
+  qr: string;
 };
 
 export const DEFAULT_BUSINESS: Business = {
@@ -20,6 +21,7 @@ export const DEFAULT_BUSINESS: Business = {
   cuenta: "000-000000-00",
   nequi: "300 811 3422",
   logo: "",
+  qr: "",
 };
 
 export type DocumentItem = {

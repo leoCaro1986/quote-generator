@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS business (
     cuenta      TEXT    NOT NULL DEFAULT '',
     nequi       TEXT    NOT NULL DEFAULT '',
     logo        TEXT    NOT NULL DEFAULT '',
+    qr          TEXT    NOT NULL DEFAULT '',
     updated_at  TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -96,6 +97,7 @@ fn configure(connection: &Connection) -> rusqlite::Result<()> {
         "logo",
         "logo TEXT NOT NULL DEFAULT ''",
     )?;
+    ensure_column(connection, "business", "qr", "qr TEXT NOT NULL DEFAULT ''")?;
     ensure_column(
         connection,
         "document",

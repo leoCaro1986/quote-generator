@@ -154,11 +154,15 @@ export default function CuentaDeCobroSheet({ business, doc }: Props) {
             </p>
           </div>
           <div className="qr">
-            <div className="qr-box">
-              QR
-              <br />
-              Bre-B
-            </div>
+            {business.qr ? (
+              <img className="qr-img" src={business.qr} alt="QR de pago (Bre-B)" />
+            ) : (
+              <div className="qr-box">
+                QR
+                <br />
+                Bre-B
+              </div>
+            )}
             <p className="qr-cap mono">Escanea para pagar</p>
           </div>
         </section>
